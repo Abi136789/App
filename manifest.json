@@ -1,9 +1,9 @@
 {
-  "id": "./wishlist.html",
+  "id": "./",
   "name": "Alix's Christmas Wishlist",
   "short_name": "Alix Wishlist",
   "description": "An interactive dark-grunge scrapbook wishlist with a Muse-inspired record room.",
-  "start_url": "./wishlist.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
