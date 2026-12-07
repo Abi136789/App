@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a0909">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Alix Wishlist">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <title>Alix's Christmas Wishlist</title>
   <style>
     :root{--ink:#090909;--panel:#151313;--panel2:#1d1919;--paper:#e7dfc9;--red:#c72c35;--bright:#ff4951;--cream:#efe7d1;--muted:#a99d91;--line:#3a3030;--green:#9eb35a;--gold:#d5b56a}
@@ -196,6 +203,18 @@
   const particleBox=$('#museParticles');for(let n=0;n<70;n++){const p=document.createElement('i');p.style.left=`${Math.random()*100}%`;p.style.animationDelay=`-${Math.random()*9}s`;p.style.animationDuration=`${6+Math.random()*8}s`;p.style.opacity=String(.25+Math.random()*.65);particleBox.appendChild(p)}
   $('#spin').addEventListener('click',()=>{if($('#wheelCenter'))$('#wheelCenter').textContent=$('#museMode').getAttribute('aria-pressed')==='true'?'MUSE':'PICK'});
   render();
+  if ('serviceWorker' in navigator) {
+    if (window.isSecureContext) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.info('Wishlist offline support is ready.'))
+        .catch((error) => {
+          console.error('Wishlist offline support could not be registered.', error);
+          toast('Offline installation could not be enabled. Please reload while online.');
+        });
+    } else {
+      console.info('Install the wishlist from an HTTPS site or localhost; service workers are unavailable on file:// URLs.');
+    }
+  }
 })();
 </script>
 </body>
