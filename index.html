@@ -103,6 +103,7 @@
 <script>
 (() => {
   'use strict';
+  try {
   const raw = {
 1:['Concert Tickets (System of a Down / Evanescence)','Microphone & Amp','Record Player','Records','Acrylic Record Stand','Record Cleaning Kit','BTS Lightstick','Low Uggs','Leather Jacket','Suit','Good Quality Ties','Full Non-Toxic Curly Hair Routine','Curly Brush'],
 2:['Band Graphic Tees','Black Sheets','Black Blanket','Black Duvet Cover','Silk Pillowcases','Weighted Blanket','Tracksuit Set','Baggy Cargo Pants','Low Rise Denim Jeans','Work Pants','Flannel','Fitted Polo','Plaid Mini Skirt','Crossbody Black Bag','Lava Lamp (Black & Red)','Non-Toxic Candles'],
@@ -128,7 +129,7 @@
     'Record Cleaning Kit':'trying to take care of expensive hobbies for once',
     'Suit':'for the occasional moment where i need to look suspiciously responsible',
     'Good Quality Ties':'the outfit needs accessories and poor decisions',
-    'Full Non-Toxic Curly Hair Routine':'the curls deserve better than whatever i'm doing now',
+    'Full Non-Toxic Curly Hair Routine':"the curls deserve better than whatever i'm doing now",
     'Curly Brush':"apparently the curls aren't going to manage themselves",
     'Band Graphic Tees':'you knew this was happening',
     'Black Sheets':'the beginning of the black bedroom transformation',
@@ -286,6 +287,14 @@
         });
     } else {
       console.info('Install the wishlist from an HTTPS site or localhost; service workers are unavailable on file:// URLs.');
+    }
+  }
+  } catch (error) {
+    console.error('Wishlist startup failed:', error && error.stack ? error.stack : error);
+    const startupNotice = document.querySelector('#toast');
+    if (startupNotice) {
+      startupNotice.textContent = 'Wishlist could not start. Check the browser console for the exact error location.';
+      startupNotice.classList.add('show');
     }
   }
 })();
