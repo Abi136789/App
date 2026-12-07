@@ -1,4 +1,4 @@
-const CACHE_NAME = "alix-wishlist-v1";
+const CACHE_NAME = "alix-wishlist-v2";
 const APP_SHELL = [
   "./wishlist.html",
   "./manifest.json",
