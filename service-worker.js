@@ -1,6 +1,6 @@
 const CACHE_NAME = "alix-wishlist-v2";
 const APP_SHELL = [
-  "./wishlist.html",
+  "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached || caches.match("./wishlist.html");
+          return cached || caches.match("./index.html");
         })
     );
     return;
